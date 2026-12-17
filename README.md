@@ -1,6 +1,6 @@
 # Canvas Plus — Landing Page
 
-Marketing landing page for [canvascalculator.xyz](https://canvascalculator.xyz), a free grade dashboard for Canvas LMS students.
+Marketing landing page for [app.usecanvascalc.com](https://app.usecanvascalc.com), a free grade dashboard for Canvas LMS students.
 
 ## What's on the page
 
@@ -41,5 +41,5 @@ Drop app screenshots into `assets/screenshot.png` to populate the preview sectio
 ## Links
 
 - Live site: [usecanvascalc.com](https://usecanvascalc.com)
-- App: [canvascalculator.xyz](https://canvascalculator.xyz)
+- App: [app.usecanvascalc.com](https://app.usecanvascalc.com)
 - GitHub: [github.com/sahajkhandelwal1/use-canvas-calc](https://github.com/sahajkhandelwal1/use-canvas-calc)
