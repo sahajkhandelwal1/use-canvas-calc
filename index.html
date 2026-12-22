@@ -1,18 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Canvas Plus — See all your grades in one place. What-if modeling, assignment tracking, and more. Free for all Canvas LMS students.">
-  <meta property="og:title" content="Canvas Plus — Grade dashboard for Canvas LMS">
-  <meta property="og:description" content="2,000+ students use Canvas Plus to track grades, model what-ifs, and never miss a deadline.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://about.usecanvascalc.com">
-  <title>Canvas Plus — Your grades, finally under control</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Try what-if scores, track Canvas assignments and plan your semester with CanvasCalc." />
+    <meta property="og:title" content="CanvasCalc — Grade calculator for Canvas" />
+    <meta property="og:description" content="See how your next score could change your grade. Plan assignments, exams and notes in one place." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://about.usecanvascalc.com/" />
+    <link rel="canonical" href="https://about.usecanvascalc.com/" />
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VFV8Y64S5G"></script>
   <script>
@@ -21,399 +17,200 @@
     gtag('js', new Date());
     gtag('config', 'G-VFV8Y64S5G');
   </script>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
 
-  <!-- Background layers -->
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-noise" aria-hidden="true"></div>
-
-  <!-- ── Navigation ── -->
-  <nav id="navbar" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="#" class="nav-logo" aria-label="Canvas Plus home">
-        <svg width="28" height="28" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="100" height="100" rx="22" fill="#0ea5e9"/>
-          <text x="50" y="68" font-family="system-ui" font-size="50" font-weight="800" text-anchor="middle" fill="white">C+</text>
-        </svg>
-        <span>Canvas Plus</span>
-      </a>
-      <ul class="nav-links" role="list">
-        <li><a href="#features"     class="nav-link smooth-scroll">Features</a></li>
-        <li><a href="#how-it-works" class="nav-link smooth-scroll">How it works</a></li>
-        <li><a href="#demo"         class="nav-link smooth-scroll">Preview</a></li>
-        <li><a href="#stats"        class="nav-link smooth-scroll">Impact</a></li>
-      </ul>
-      <a href="https://usecanvascalc.com" class="btn-primary nav-cta" target="_blank" rel="noopener noreferrer">
-        Open App <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </div>
-  </nav>
-
-  <main>
-
-    <!-- ── Hero ── -->
-    <section id="hero" aria-label="Hero">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container hero-content">
-        <div class="hero-badge" id="hero-badge">
-          <span class="badge-dot" aria-hidden="true"></span>
-          2,000+ students worldwide
-        </div>
-        <h1 id="hero-h1">
-          Your Canvas grades,<br>
-          <span class="gradient-text">finally under control.</span>
-        </h1>
-        <p class="hero-sub" id="hero-sub">
-          Connect your Canvas account and see every grade, assignment,
-          and what-if scenario in one clean dashboard. No password required.
-        </p>
-        <div class="hero-ctas" id="hero-ctas">
-          <a href="https://usecanvascalc.com" class="btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-            Open Canvas Plus <span class="arrow" aria-hidden="true">→</span>
-          </a>
-          <a href="#how-it-works" class="btn-ghost btn-lg smooth-scroll">
-            How it works
-          </a>
-        </div>
-      </div>
-      <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
-        <i data-lucide="chevron-down"></i>
-      </div>
-    </section>
-
-    <!-- ── Stats ── -->
-    <section id="stats" aria-label="Impact statistics">
-      <div class="container">
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-number" data-target="2,000" data-suffix="+">2,000+</div>
-            <div class="stat-label">Students using Canvas Plus</div>
+    <title>CanvasCalc — Grade calculator for Canvas</title>
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="components/gsap.min.js" defer></script>
+    <script type="module" src="main.js"></script>
+    <link rel="stylesheet" href="signal.css" />
+  </head>
+  <body data-design="signal" id="top">
+    <header>
+      <a class="brand" href="#top"><img src="favicon.svg" alt="" />CanvasCalc</a>
+      <nav aria-label="Main">
+        <a href="#product">Product</a><a href="#connect">Setup</a><a href="#questions">FAQ</a>
+      </nav>
+      <a class="open" href="https://usecanvascalc.com/">Open app <span>↗</span></a>
+    </header>
+    <main>
+      <div class="signal">
+        <div class="sticky">
+          <div class="sky" aria-hidden="true"><canvas></canvas></div>
+          <div class="chapter"><span class="index"></span><span class="name"></span></div>
+          <div class="type">
+            <canvas aria-hidden="true"></canvas>
+            <h1 class="sr">CanvasCalc — grade calculator and planner for Canvas</h1>
+            <output class="sr" id="stat"></output>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="35" data-suffix="+">35+</div>
-            <div class="stat-label">Countries reached</div>
+          <div class="narrative">
+            <h2></h2>
+            <p></p>
+            <div class="experiment">
+              <label for="exam">Final exam <output id="points"></output></label
+              ><input id="exam" type="range" min="0" max="100" value="96" />
+            </div>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="14000" data-suffix="+">14000+</div>
-            <div class="stat-label">Website visits</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="200" data-suffix="+">200+</div>
-            <div class="stat-label">Hours of website engagement</div>
+          <div class="bottom">
+            <div class="steps" aria-label="Sections"></div>
+            <button class="forward">See the reach <span>↓</span></button
+            ><a href="https://usecanvascalc.com/?demo#courses">Try the demo ↗</a>
           </div>
         </div>
       </div>
-    </section>
-
-    <!-- ── Features ── -->
-    <section id="features" aria-label="Features">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Features</span>
-          <h2>Everything you need to<br>understand your grades.</h2>
-        </div>
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <i data-lucide="bar-chart-2"></i>
-            </div>
-            <h3>Real-time Grade Tracking</h3>
-            <p>See your current grade across all courses, updated live from Canvas. No manual entry ever.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <i data-lucide="flask-conical"></i>
-            </div>
-            <h3>What-If Grade Modeling</h3>
-            <p>Simulate grade changes before they happen. Ask "what if I got 90 on the final?" and see it instantly.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <i data-lucide="grip"></i>
-            </div>
-            <h3>Drag-and-Drop Reordering</h3>
-            <p>Arrange your course cards in the order that matters to you. Changes persist across sessions.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <i data-lucide="calendar-clock"></i>
-            </div>
-            <h3>Upcoming &amp; Overdue</h3>
-            <p>Never miss a deadline. See what's due soon and what's already late — all in one panel.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <i data-lucide="tag"></i>
-            </div>
-            <h3>Custom Course Aliases</h3>
-            <p>Rename "CHEM 101 Sec 4 — Spring 2025" to just "Chemistry." Your dashboard, your rules.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon" aria-hidden="true">
-              <i data-lucide="palette"></i>
-            </div>
-            <h3>Background Customization</h3>
-            <p>Choose from 8 preset backgrounds or upload your own. Make the dashboard feel like yours.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── How It Works ── -->
-    <section id="how-it-works" aria-label="How it works">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">How It Works</span>
-          <h2>Up and running<br>in 3 steps.</h2>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">01</div>
-            <div class="step-content">
-              <div class="step-icon" aria-hidden="true">
-                <i data-lucide="key"></i>
+      <section id="product" class="tour">
+        <div class="tour-stage">
+          <h2 class="sr">Inside CanvasCalc</h2>
+          <canvas class="tour-waves" aria-hidden="true"></canvas>
+          <div class="exhibit">
+            <div class="panel" id="book">
+              <div class="caption">
+                <div class="feature-label">Gradebook</div>
+                <h3>What happens if you drop a quiz?</h3>
+                <p>
+                  Drop the limits quiz or add five extra credit points. See your projected grade change
+                  instantly.
+                </p>
+                <a href="https://usecanvascalc.com/?demo#course/1">Open sample gradebook ↗</a>
               </div>
-              <h3>Get your API token</h3>
-              <p>In Canvas: <strong>Account → Settings → Approved Integrations → New Access Token.</strong> Takes 30 seconds. No password sharing.</p>
-            </div>
-          </div>
-          <div class="step-connector" aria-hidden="true"></div>
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">02</div>
-            <div class="step-content">
-              <div class="step-icon" aria-hidden="true">
-                <i data-lucide="link"></i>
-              </div>
-              <h3>Enter your school domain</h3>
-              <p>Type your Canvas URL — something like <code>myschool.instructure.com</code>. That's all we need.</p>
-            </div>
-          </div>
-          <div class="step-connector" aria-hidden="true"></div>
-          <div class="step-card">
-            <div class="step-num" aria-hidden="true">03</div>
-            <div class="step-content">
-              <div class="step-icon" aria-hidden="true">
-                <i data-lucide="layout-dashboard"></i>
-              </div>
-              <h3>See everything</h3>
-              <p>Your grades, assignments, and projections load instantly. Start modeling what-ifs right away.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── Demo / Screenshot ── -->
-    <section id="demo" aria-label="App preview">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-label">Preview</span>
-          <h2>See it in action.</h2>
-        </div>
-        <div class="demo-wrapper">
-          <div class="browser-mockup" id="browser-mockup">
-            <div class="browser-chrome">
-              <div class="traffic-lights" aria-hidden="true">
-                <span class="tl tl-red"></span>
-                <span class="tl tl-yellow"></span>
-                <span class="tl tl-green"></span>
-              </div>
-              <div class="url-bar" aria-label="URL bar">usecanvascalc.com</div>
-              <div class="chrome-spacer" aria-hidden="true"></div>
-            </div>
-            <div class="browser-body">
-              <!-- App mockup — mirrors the real Canvas Plus dashboard -->
-              <div class="app-mockup" aria-label="Canvas Plus app mockup" role="img">
-
-                <!-- Real app header: title + action buttons -->
-                <div class="am-topbar">
-                  <h1 class="am-title">Canvas Plus</h1>
-                  <div class="am-topbar-btns">
-                    <button class="am-hbtn">Manage Courses</button>
-                    <button class="am-hbtn am-hbtn-active">All Courses</button>
-                    <button class="am-hbtn">Logout</button>
-                  </div>
+              <div class="sheet">
+                <div class="course">
+                  <svg><use href="subjects.svg#MA" /></svg> AP Calculus BC
                 </div>
-
-                <!-- Scrollable content area -->
-                <div class="am-scroll">
-
-                  <!-- Course grid — mirrors .courses-grid -->
-                  <div class="am-courses">
-
-                    <div class="am-card" draggable="true">
-                      <div class="am-drag-handle" aria-hidden="true">&#8942;&#8942;</div>
-                      <h3 class="am-course-name">AP Calculus BC</h3>
-                      <div class="am-grade-row">
-                        <span class="am-grade-letter">A</span>
-                        <span class="am-grade-pct">94.2%</span>
-                      </div>
-                    </div>
-
-                    <div class="am-card" draggable="true">
-                      <div class="am-drag-handle" aria-hidden="true">&#8942;&#8942;</div>
-                      <h3 class="am-course-name">AP English Literature</h3>
-                      <div class="am-grade-row">
-                        <span class="am-grade-letter">A–</span>
-                        <span class="am-grade-pct">91.8%</span>
-                      </div>
-                    </div>
-
-                    <div class="am-card" draggable="true">
-                      <div class="am-drag-handle" aria-hidden="true">&#8942;&#8942;</div>
-                      <h3 class="am-course-name">AP Chemistry</h3>
-                      <div class="am-grade-row">
-                        <span class="am-grade-letter">B+</span>
-                        <span class="am-grade-pct">88.4%</span>
-                      </div>
-                    </div>
-
-                    <div class="am-card" draggable="true">
-                      <div class="am-drag-handle" aria-hidden="true">&#8942;&#8942;</div>
-                      <h3 class="am-course-name">AP US History</h3>
-                      <div class="am-grade-row">
-                        <span class="am-grade-letter">A</span>
-                        <span class="am-grade-pct">96.1%</span>
-                      </div>
-                    </div>
-
-                    <div class="am-card" draggable="true">
-                      <div class="am-drag-handle" aria-hidden="true">&#8942;&#8942;</div>
-                      <h3 class="am-course-name">Computer Science A</h3>
-                      <div class="am-grade-row">
-                        <span class="am-grade-letter">A+</span>
-                        <span class="am-grade-pct">97.5%</span>
-                      </div>
-                    </div>
-
-                    <div class="am-card" draggable="true">
-                      <div class="am-drag-handle" aria-hidden="true">&#8942;&#8942;</div>
-                      <h3 class="am-course-name">AP Physics C: Mech</h3>
-                      <div class="am-grade-row">
-                        <span class="am-grade-letter">B+</span>
-                        <span class="am-grade-pct">89.3%</span>
-                      </div>
-                    </div>
-
-                  </div><!-- /.am-courses -->
-
-                  <!-- Upcoming section — mirrors .upcoming-section -->
-                  <div class="am-upcoming">
-                    <h2 class="am-upcoming-title">Upcoming Assignments</h2>
-
-                    <div class="am-upcoming-item">
-                      <button class="am-check-btn" aria-label="Mark complete" aria-checked="false">✓</button>
-                      <div class="am-uitem-left">
-                        <div class="am-uitem-course">AP CALCULUS BC</div>
-                        <div class="am-uitem-name">Problem Set 9</div>
-                      </div>
-                      <div class="am-uitem-right">
-                        <span class="am-uitem-pts">100 pts</span>
-                        <span class="am-uitem-due am-urgent">Due in 2 days</span>
-                      </div>
-                    </div>
-
-                    <div class="am-upcoming-item">
-                      <button class="am-check-btn" aria-label="Mark complete" aria-checked="false">✓</button>
-                      <div class="am-uitem-left">
-                        <div class="am-uitem-course">AP US HISTORY</div>
-                        <div class="am-uitem-name">DBQ Essay Draft</div>
-                      </div>
-                      <div class="am-uitem-right">
-                        <span class="am-uitem-pts">50 pts</span>
-                        <span class="am-uitem-due">Due in 4 days</span>
-                      </div>
-                    </div>
-
-                    <div class="am-upcoming-item">
-                      <button class="am-check-btn" aria-label="Mark complete" aria-checked="false">✓</button>
-                      <div class="am-uitem-left">
-                        <div class="am-uitem-course">AP CHEMISTRY</div>
-                        <div class="am-uitem-name">Lab Report: Titration</div>
-                      </div>
-                      <div class="am-uitem-right">
-                        <span class="am-uitem-pts">75 pts</span>
-                        <span class="am-uitem-due">Due in 6 days</span>
-                      </div>
-                    </div>
-
-                    <div class="am-upcoming-item">
-                      <button class="am-check-btn" aria-label="Mark complete" aria-checked="false">✓</button>
-                      <div class="am-uitem-left">
-                        <div class="am-uitem-course">AP ENGLISH LITERATURE</div>
-                        <div class="am-uitem-name">Literary Analysis Essay</div>
-                      </div>
-                      <div class="am-uitem-right">
-                        <span class="am-uitem-pts">100 pts</span>
-                        <span class="am-uitem-due">Due in 9 days</span>
-                      </div>
-                    </div>
-
-                  </div><!-- /.am-upcoming -->
-
-                </div><!-- /.am-scroll -->
-
-                <!-- Real app watermark -->
-                <div class="am-watermark">Made by Sahaj Khandelwal</div>
-
-              </div><!-- /.app-mockup -->
+                <div class="grade-pair">
+                  <div>Current grade<b>88.00% · B+</b></div>
+                  <div>What-if grade<output id="projected"></output></div>
+                </div>
+                <div class="row"><span>Unit exam</span><strong>80 / 85</strong></div>
+                <div class="row">
+                  <span>Limits quiz</span><strong>8 / 15</strong
+                  ><button id="drop" aria-pressed="false">Drop</button>
+                </div>
+                <div class="row">
+                  <span>Extra credit</span><strong>5 / 0</strong
+                  ><button id="extra" aria-pressed="false">Add</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel" id="plan">
+              <div class="caption">
+                <div class="feature-label">Planner</div>
+                <h3>See your week at a glance.</h3>
+                <p>
+                  See Canvas deadlines alongside study sessions and personal events. Pick a day to see
+                  what’s coming up.
+                </p>
+                <a href="https://usecanvascalc.com/?demo#calendar">Explore the calendar ↗</a>
+              </div>
+              <div class="sheet">
+                <div class="course">
+                  <svg><use href="subjects.svg#CH" /></svg> October
+                </div>
+                <div class="week"></div>
+                <div class="agenda" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="panel" id="note">
+              <div class="caption">
+                <div class="feature-label">Notes</div>
+                <h3>Pick up where you left off.</h3>
+                <p>Start a note from an assignment, give it a page of its own and pin it for later.</p>
+                <a href="https://usecanvascalc.com/?demo#notes">Explore notes ↗</a>
+              </div>
+              <div class="sheet">
+                <div class="course">
+                  <svg><use href="subjects.svg#EN" /></svg>English Literature<button
+                    class="pin"
+                    aria-pressed="false"
+                  >
+                    Pin note
+                  </button>
+                </div>
+                <h4>Hamlet, Act III</h4>
+                <p>How does Hamlet’s tone change when he notices Ophelia?</p>
+                <label><input type="checkbox" checked /> Compare the two speeches</label
+                ><label><input type="checkbox" /> Find a quote about uncertainty</label>
+              </div>
             </div>
           </div>
-          <div class="demo-labels" aria-hidden="true">
-            <span class="demo-label">↑ What-if editor</span>
-            <span class="demo-label">↑ Drag to reorder</span>
-            <span class="demo-label">↑ Upcoming deadlines</span>
+          <div class="tour-progress" role="group" aria-label="Jump to feature">
+            <button aria-controls="book">Gradebook</button>
+            <button aria-controls="plan">Planner</button>
+            <button aria-controls="note">Notes</button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- ── Final CTA ── -->
-    <section id="cta" aria-label="Call to action">
-      <div class="cta-glow" aria-hidden="true"></div>
-      <div class="container cta-content">
-        <h2>Ready to take control<br>of your grades?</h2>
-        <p>Join 2,000+ students across 35 countries.<br>No sign-up. Just your Canvas token.</p>
-        <a href="https://usecanvascalc.com" class="btn-primary btn-xl" target="_blank" rel="noopener noreferrer">
-          Open Canvas Plus <span class="arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ── Footer ── -->
-  <footer>
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <a href="#" class="nav-logo footer-logo" aria-label="Canvas Plus home">
-          <svg width="22" height="22" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <rect width="100" height="100" rx="22" fill="#0ea5e9"/>
-            <text x="50" y="68" font-family="system-ui" font-size="50" font-weight="800" text-anchor="middle" fill="white">C+</text>
-          </svg>
-          <span>Canvas Plus</span>
-        </a>
-        <p class="footer-tagline">Built for students, by a student.</p>
-      </div>
-      <div class="footer-right">
-        <a href="https://usecanvascalc.com" target="_blank" rel="noopener noreferrer">Open App</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <p>Made with care by <strong>Sahaj Khandelwal</strong> &nbsp;·&nbsp; Canvas Plus is not affiliated with Instructure or Canvas LMS</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script src="main.js"></script>
-
-</body>
+      </section>
+      <section id="connect" class="width setup">
+        <div>
+          <div class="eyebrow">Getting started</div>
+          <h2>Bring your<br />courses in.</h2>
+          <a class="open" href="https://usecanvascalc.com/">Connect to Canvas ↗</a>
+        </div>
+        <ol>
+          <li>
+            <h3>Open Canvas settings</h3>
+            <p>Sign in to your school’s Canvas site. Choose Account, then Settings.</p>
+          </li>
+          <li>
+            <h3>Generate an access token</h3>
+            <p>
+              Under Approved Integrations, choose + New Access Token. Enter a purpose and expiration
+              date, then generate and copy the token. Keep it private.
+            </p>
+          </li>
+          <li>
+            <h3>Load your dashboard</h3>
+            <p>
+              Enter your school’s Canvas address and token in CanvasCalc. Select Connect to Canvas to see
+              your courses.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section class="width faq" id="questions">
+        <h2>Questions.</h2>
+        <div>
+          <details>
+            <summary>Will my what-if scores change my Canvas grades?</summary>
+            <p>
+              No. You can edit scores, drop assignments and change weights in CanvasCalc. Your teacher’s
+              gradebook stays untouched.
+            </p>
+          </details>
+          <details>
+            <summary>What if my school disables access tokens?</summary>
+            <p>
+              Some schools restrict personal tokens. Ask your Canvas administrator about access, or
+              <a href="https://usecanvascalc.com/?demo#courses">try the sample courses</a>.
+            </p>
+          </details>
+          <details>
+            <summary>Where does my token go?</summary>
+            <p>
+              CanvasCalc stores the token in your browser and sends it through its server to fetch your
+              Canvas data. Sign out to remove it from that browser.
+            </p>
+          </details>
+          <details>
+            <summary>Why might my projected grade differ from Canvas?</summary>
+            <p>
+              Projections use available assignments, weights and scores. Unpublished grades, grading
+              periods and course-specific drop rules can affect the result. Check Canvas for your
+              official grade.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="outro">
+        <canvas aria-hidden="true"></canvas>
+        <h2>What if?</h2>
+        <a class="open" href="https://usecanvascalc.com/">Open CanvasCalc ↗</a>
+        <a href="https://usecanvascalc.com/?demo#courses">Try sample courses →</a>
+      </section>
+    </main>
+    <footer class="width">
+      <a class="brand" href="#top"><img src="favicon.svg" alt="" />CanvasCalc</a
+      ><span>Made by Sahaj Khandelwal</span><a href="#top">Back to top ↑</a>
+    </footer>
+  </body>
 </html>
