@@ -17,69 +17,70 @@
     gtag('js', new Date());
     gtag('config', 'G-VFV8Y64S5G');
   </script>
-
     <title>CanvasCalc — Grade calculator for Canvas</title>
     <link rel="icon" href="favicon.svg" />
+    <meta name="theme-color" content="#0b4f50" />
     <link rel="stylesheet" href="styles.css" />
     <script src="components/gsap.min.js" defer></script>
     <script type="module" src="main.js"></script>
-    <link rel="stylesheet" href="signal.css" />
   </head>
-  <body data-design="signal" id="top">
+  <body id="top">
+    <canvas class="ocean" aria-hidden="true"></canvas>
     <header>
       <a class="brand" href="#top"><img src="favicon.svg" alt="" />CanvasCalc</a>
       <nav aria-label="Main">
         <a href="#product">Product</a><a href="#connect">Setup</a><a href="#questions">FAQ</a>
       </nav>
-      <a class="open" href="https://usecanvascalc.com/">Open app <span>↗</span></a>
+      <a class="open" href="https://usecanvascalc.com/">Open app</a>
     </header>
     <main>
-      <div class="signal">
+      <div class="hero">
         <div class="sticky">
-          <div class="sky" aria-hidden="true"><canvas></canvas></div>
-          <div class="chapter"><span class="index"></span><span class="name"></span></div>
-          <div class="type">
-            <canvas aria-hidden="true"></canvas>
-            <h1 class="sr">CanvasCalc — grade calculator and planner for Canvas</h1>
-            <output class="sr" id="stat"></output>
-          </div>
+          <h1 class="sr">CanvasCalc, a grade calculator and planner for Canvas</h1>
+          <div class="type"><output class="stat" id="stat">3,400</output></div>
           <div class="narrative">
-            <h2></h2>
-            <p></p>
-            <div class="experiment">
-              <label for="exam">Final exam <output id="points"></output></label
-              ><input id="exam" type="range" min="0" max="100" value="96" />
+            <h2>people using CanvasCalc</h2>
+            <p>See where your grades stand, then test what your next score would do.</p>
+            <div class="experiment" hidden>
+              <label for="exam">Final exam <output id="points">96 / 100</output></label>
+              <input id="exam" type="range" min="0" max="100" value="96" />
             </div>
           </div>
           <div class="bottom">
-            <div class="steps" aria-label="Sections"></div>
-            <button class="forward">See the reach <span>↓</span></button
-            ><a href="https://usecanvascalc.com/?demo#courses">Try the demo ↗</a>
+            <div class="steps" role="group" aria-label="Chapters"></div>
+            <button class="forward">See the reach</button>
+            <a class="demo" href="https://usecanvascalc.com/?demo#courses" aria-label="Try the demo"><span>Try the </span>demo</a>
           </div>
         </div>
       </div>
       <section id="product" class="tour">
         <div class="tour-stage">
           <h2 class="sr">Inside CanvasCalc</h2>
-          <canvas class="tour-waves" aria-hidden="true"></canvas>
           <div class="exhibit">
             <div class="panel" id="book">
               <div class="caption">
-                <div class="feature-label">Gradebook</div>
                 <h3>What happens if you drop a quiz?</h3>
                 <p>
                   Drop the limits quiz or add five extra credit points. See your projected grade change
                   instantly.
                 </p>
-                <a href="https://usecanvascalc.com/?demo#course/1">Open sample gradebook ↗</a>
+                <a href="https://usecanvascalc.com/?demo#course/1">Open sample gradebook</a>
               </div>
-              <div class="sheet">
+              <div class="sheet grade-card">
                 <div class="course">
                   <svg><use href="subjects.svg#MA" /></svg> AP Calculus BC
                 </div>
-                <div class="grade-pair">
-                  <div>Current grade<b>88.00% · B+</b></div>
-                  <div>What-if grade<output id="projected"></output></div>
+                <div class="gauge">
+                  <svg class="waves" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 14C75 0 75 0 150 14S225 28 300 14 375 0 450 14 525 28 600 14 675 0 750 14 825 28 900 14 975 0 1050 14 1125 28 1200 14V400H0Z" />
+                    <path d="M0 14C100 28 100 28 200 14S300 0 400 14 500 28 600 14 700 0 800 14 900 28 1000 14 1100 0 1200 14V400H0Z" />
+                  </svg>
+                  <div class="marks" aria-hidden="true"></div>
+                  <div class="reading">
+                    <span>What-if grade</span>
+                    <p><output id="projected"></output> <b id="letter"></b></p>
+                    <span>Current grade 88.00%, B+</span>
+                  </div>
                 </div>
                 <div class="row"><span>Unit exam</span><strong>80 / 85</strong></div>
                 <div class="row">
@@ -94,42 +95,45 @@
             </div>
             <div class="panel" id="plan">
               <div class="caption">
-                <div class="feature-label">Planner</div>
                 <h3>See your week at a glance.</h3>
                 <p>
                   See Canvas deadlines alongside study sessions and personal events. Pick a day to see
                   what’s coming up.
                 </p>
-                <a href="https://usecanvascalc.com/?demo#calendar">Explore the calendar ↗</a>
+                <a href="https://usecanvascalc.com/?demo#calendar">Explore the calendar</a>
               </div>
-              <div class="sheet">
-                <div class="course">
-                  <svg><use href="subjects.svg#CH" /></svg> October
+              <div class="sheet week-card">
+                <div class="bay">
+                  <div class="course">October <span id="load" aria-live="polite"></span></div>
+                  <i class="sun" aria-hidden="true"></i>
+                  <svg class="swell" viewBox="0 0 700 200" preserveAspectRatio="none" aria-hidden="true"><path /></svg>
+                  <div class="week"></div>
                 </div>
-                <div class="week"></div>
                 <div class="agenda" aria-live="polite"></div>
               </div>
             </div>
             <div class="panel" id="note">
               <div class="caption">
-                <div class="feature-label">Notes</div>
                 <h3>Pick up where you left off.</h3>
                 <p>Start a note from an assignment, give it a page of its own and pin it for later.</p>
-                <a href="https://usecanvascalc.com/?demo#notes">Explore notes ↗</a>
+                <a href="https://usecanvascalc.com/?demo#notes">Explore notes</a>
               </div>
-              <div class="sheet">
-                <div class="course">
-                  <svg><use href="subjects.svg#EN" /></svg>English Literature<button
-                    class="pin"
-                    aria-pressed="false"
-                  >
-                    Pin note
-                  </button>
+              <div class="sheet note-card">
+                <div class="page">
+                  <div class="course">
+                    <svg><use href="subjects.svg#EN" /></svg>English Literature<button
+                      class="pin"
+                      aria-pressed="false"
+                    >
+                      Pin note
+                    </button>
+                  </div>
+                  <h4>Hamlet, Act III</h4>
+                  <p>How does Hamlet’s tone change <mark>when he notices Ophelia?</mark></p>
+                  <label><input type="checkbox" checked /> Compare the two speeches</label
+                  ><label><input type="checkbox" /> Find a quote about uncertainty</label
+                  ><label><input type="checkbox" /> Draft a thesis sentence</label>
                 </div>
-                <h4>Hamlet, Act III</h4>
-                <p>How does Hamlet’s tone change when he notices Ophelia?</p>
-                <label><input type="checkbox" checked /> Compare the two speeches</label
-                ><label><input type="checkbox" /> Find a quote about uncertainty</label>
               </div>
             </div>
           </div>
@@ -140,11 +144,11 @@
           </div>
         </div>
       </section>
+      <div class="paper">
       <section id="connect" class="width setup">
         <div>
-          <div class="eyebrow">Getting started</div>
           <h2>Bring your<br />courses in.</h2>
-          <a class="open" href="https://usecanvascalc.com/">Connect to Canvas ↗</a>
+          <a class="open" href="https://usecanvascalc.com/">Connect to Canvas</a>
         </div>
         <ol>
           <li>
@@ -168,7 +172,7 @@
         </ol>
       </section>
       <section class="width faq" id="questions">
-        <h2>Questions.</h2>
+        <h2>Questions</h2>
         <div>
           <details>
             <summary>Will my what-if scores change my Canvas grades?</summary>
@@ -201,16 +205,17 @@
           </details>
         </div>
       </section>
+      </div>
       <section class="outro">
-        <canvas aria-hidden="true"></canvas>
         <h2>What if?</h2>
-        <a class="open" href="https://usecanvascalc.com/">Open CanvasCalc ↗</a>
-        <a href="https://usecanvascalc.com/?demo#courses">Try sample courses →</a>
-      </section>
-    </main>
+        <a class="open" href="https://usecanvascalc.com/">Open CanvasCalc</a>
+        <a href="https://usecanvascalc.com/?demo#courses">Try sample courses</a>
     <footer class="width">
       <a class="brand" href="#top"><img src="favicon.svg" alt="" />CanvasCalc</a
-      ><span>Made by Sahaj Khandelwal</span><a href="#top">Back to top ↑</a>
+      ><span>Made by Sahaj Khandelwal</span><a href="#top">Back to top</a>
     </footer>
+      </section>
+    </main>
+    <button class="motion" aria-pressed="false">Pause motion</button>
   </body>
 </html>

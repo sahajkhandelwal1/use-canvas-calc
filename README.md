@@ -4,26 +4,26 @@ Marketing landing page for [usecanvascalc.com](https://usecanvascalc.com), a fre
 
 ## What's on the page
 
-- **Hero** — headline, tagline, CTA linking to the app
-- **Stats** — 2,000+ users, 35+ countries, 70% weekly return rate, 100% free
-- **Features** — six core features of the app
-- **How it works** — 3-step onboarding guide
-- **Preview** — interactive mockup of the real dashboard (drag courses to reorder, check off assignments)
-- **CTA** — final call to action
+- **Hero**: 3,400 dots on a live ocean form the user count, then a globe, then a what-if grade. The slider sets the tide
+- **Product**: a scroll-driven tour of the gradebook, planner and notes
+- **Setup and FAQ**: on the beach, between two shorelines
+- **Closing call to action**
 
 ## Stack
 
-Pure HTML, CSS, and vanilla JS. No framework, no build step.
+Plain HTML, CSS and JS. No framework, no build step.
 
-| Library | Purpose |
-|---|---|
-| GSAP 3.12 + ScrollTrigger | Scroll animations, counters, entrance effects |
-| Lucide (UMD) | Icons |
-| Instrument Serif + DM Sans | Typography (Google Fonts) |
+- `ocean.js`: the WebGL2 engine (ripple simulation, shoreline shader, dots). Knows nothing about the page
+- `main.js`: dots, chapters, tide level and the product tour
+- `grades.js`: grade maths, kept in sync with the app
+- `land.js`: world map mask from cobe (MIT)
+- `components/`: GSAP and the Geist font, served locally
+
+Without WebGL2 the page falls back to a plain gradient. Reduced-motion settings are respected.
 
 ## Local development
 
-Just open `index.html` in a browser — no server needed.
+Serve the folder (`python3 -m http.server`) and open it in a browser. Opening `index.html` from disk will not load the scripts.
 
 ## Deployment
 
@@ -33,10 +33,6 @@ To deploy manually:
 ```bash
 npx vercel --prod
 ```
-
-## Screenshots
-
-Drop app screenshots into `assets/screenshot.png` to populate the preview section. The `assets/` folder is gitignored.
 
 ## Links
 
