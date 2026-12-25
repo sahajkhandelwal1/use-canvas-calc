@@ -324,26 +324,11 @@ input[type='range']::-moz-range-thumb {
   right: 4.5vw;
   bottom: 84px;
   z-index: 9;
-  width: 42px;
-  height: 42px;
-  font-size: 0;
-}
-.motion:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  width: 12px;
-  height: 14px;
-  border-inline: 4px solid;
-}
-.motion[aria-pressed='true']:before {
-  width: 0;
-  height: 0;
-  left: 3px;
-  border: solid transparent;
-  border-width: 8px 0 8px 13px;
-  border-left-color: white;
+  min-height: 40px;
+  min-width: 72px;
+  padding-inline: 12px;
+  font-size: 13px;
+  font-weight: 550;
 }
 .no-ocean .motion {
   display: none;
@@ -1049,8 +1034,9 @@ footer {
   .motion {
     inset: 10px calc(4.5vw + 102px) auto auto;
     z-index: 11;
-    width: 40px;
-    height: 40px;
+    min-width: 60px;
+    padding-inline: 8px;
+    font-size: 12px;
   }
   .is-pinned .tour-progress {
     padding-right: 0;

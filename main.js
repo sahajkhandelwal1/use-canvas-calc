@@ -427,6 +427,7 @@ addEventListener('error', (e) => e.filename?.endsWith('ocean.js') && drain())
 $('.motion').onclick = (e) => {
   const paused = e.currentTarget.ariaPressed !== 'true'
   e.currentTarget.ariaPressed = String(paused)
+  e.currentTarget.firstElementChild.textContent = paused ? 'Resume' : 'Pause'
   document.documentElement.classList.toggle('paused', paused)
   last = performance.now()
   invalidate()
