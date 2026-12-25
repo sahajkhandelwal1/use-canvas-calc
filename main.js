@@ -28,9 +28,9 @@ const chapters = [
   },
   {
     name: 'Countries',
-    stat: '36',
+    stat: '38',
     globe: true,
-    heading: '36 countries',
+    heading: '38 countries',
     text: 'Students around the world use CanvasCalc to track work, plan exams and test grades. Drag to spin.',
     action: 'Try a score',
   },
@@ -169,7 +169,7 @@ function form() {
   if (chapter.globe) {
     targets = null
     radius = Math.max(1, box.height * 0.0078)
-    land.then((points) => (globe = points)).catch(() => (targets = letters('36')))
+    land.then((points) => (globe = points)).catch(() => (targets = letters('38')))
   } else {
     globe = null
     targets = letters(chapter.stat)
